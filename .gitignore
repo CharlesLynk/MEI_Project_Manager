@@ -1,0 +1,15 @@
+# Source material brought in for migration. Licensed and client-related.
+# Never committed without the owner's instruction.
+Reference_Files/
+
+# Claude Code state that belongs to one computer
+.claude/settings.local.json
+
+# Windows and Office debris
+Thumbs.db
+desktop.ini
+~$*
+
+# Shortcuts are navigation, never content
+*.lnk
+*.url
