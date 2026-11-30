@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEI interface record (INT)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "item", "status", "created_at", "created_by", "updated_at", "updated_by", "history"],
+  "properties": {
+    "id": { "type": "string", "pattern": "-INT-[0-9]{3,}$", "description": "Record ID. Also the file name, without .json." },
+    "type": { "const": "INT" },
+    "item": { "type": "string", "description": "Tag, signal, feeder, penetration or section." },
+    "owning_discipline": { "enum": ["Electrical", "Instrumentation", "Civil", null] },
+    "receiving_discipline": { "enum": ["Electrical", "Instrumentation", "Civil", null] },
+    "agreed_value_or_responsibility": { "type": ["string", "null"] },
+    "source_and_version": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["open", "agreed", "changed"] },
+    "affected_deliverables": { "type": "array", "items": { "type": "string" }, "description": "DEL record IDs." },
+    "created_at": { "type": "string", "format": "date-time", "description": "ISO 8601 with offset." },
+    "created_by": { "type": "string", "description": "Person who accepted the record." },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "history": { "type": "array", "description": "One entry per change, newest last.", "items": { "type": "object", "additionalProperties": false, "required": ["at", "by", "change"], "properties": { "at": { "type": "string", "format": "date-time" }, "by": { "type": "string" }, "change": { "type": "string" }, "source": { "type": ["string", "null"] } } } }
+  }
+}

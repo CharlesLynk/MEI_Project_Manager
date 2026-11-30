@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEI document record (DOC)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "authority_type", "locator", "status", "created_at", "created_by", "updated_at", "updated_by", "history"],
+  "properties": {
+    "id": { "type": "string", "pattern": "-DOC-[0-9]{3,}$", "description": "Record ID. Also the file name, without .json." },
+    "type": { "const": "DOC" },
+    "title": { "type": "string" },
+    "authority_type": { "type": "string", "enum": ["SharePoint-native", "NAS-native"] },
+    "locator": { "type": "string", "description": "Path or URL as verified." },
+    "version_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "Current version: all 64 hexadecimal characters, lowercase. Null if not hashed." },
+    "issue_label": { "type": ["string", "null"], "description": "Milestone, issue date or title-block revision, assigned by a person at issue." },
+    "modified": { "type": ["string", "null"], "format": "date-time", "description": "Modified time of the file as read." },
+    "owner": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["working", "in review", "issued", "superseded"] },
+    "related_locators": { "type": "array", "items": { "type": "string" }, "description": "Related shortcut, staged copy or issued copy." },
+    "created_at": { "type": "string", "format": "date-time", "description": "ISO 8601 with offset." },
+    "created_by": { "type": "string", "description": "Person who accepted the record." },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "history": { "type": "array", "description": "One entry per change, newest last.", "items": { "type": "object", "additionalProperties": false, "required": ["at", "by", "change"], "properties": { "at": { "type": "string", "format": "date-time" }, "by": { "type": "string" }, "change": { "type": "string" }, "source": { "type": ["string", "null"] } } } }
+  }
+}

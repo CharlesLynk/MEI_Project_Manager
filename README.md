@@ -1,22 +1,27 @@
 # MEI Project Manager
 
-This repository contains the reusable instructions for MEI's engineering agents, packaged as the Claude plugin `mei`. Start with [Claude Project setup](./plugins/mei/skills/mei-project-setup/SKILL.md) when setting up a project. For everyday work, start Claude in the project's workspace and give TaskMaster the deliverable, discipline, and any known sources.
+This repository holds the skills Claude uses for MEI engineering work, packaged as two Claude plugins: `mei` (firm rules, procedures and project records) and `mei-library` (the technical library). Engineers do not use the repository directly. The firm's Claude organization syncs the plugins to everyone, and work happens in a conversation in the Claude desktop app.
 
-| If you need to… | Go here |
+To start work on a project: open a conversation in the project's Claude Project, give Claude the project's workspace folder, and say what you need. To set a project up, see [project setup](./plugins/mei/skills/mei-project-setup/SKILL.md).
+
+| If you need to | Go here |
 |---|---|
-| See how GitHub, the P drive, SharePoint and Claude fit together | [System map](./docs/SYSTEM-MAP.md) |
-| Set up a project and identify where records belong | [Claude Project setup](./plugins/mei/skills/mei-project-setup/SKILL.md) |
-| Maintain this repository with GitHub Copilot | [Copilot maintainer bootstrap](./taskmasterAgentBootstrap.md) |
-| See every agent and skill, and which load together | [Agent and skill catalog](./docs/BRAIN-CATALOG.md) |
-| Look up a technical topic or a task template | [Technical standards index](./docs/STANDARDS-INDEX.md) |
+| Understand the design: one Claude, skills on demand, project records, connectors | [Architecture](./docs/ARCHITECTURE.md) |
+| Set up the Claude organization, SharePoint, an engineer or a project | [SharePoint and organization setup](./docs/SHAREPOINT-CONFIG.md) |
+| See every skill and what loads with what | [Skill catalog](./docs/SKILL-CATALOG.md) |
+| Look up a technical topic or a task template | [Library index](./plugins/mei-library/skills/mei-library/INDEX.md) |
 | Find a firm template, form or go-by specification | [Shared resources](./plugins/mei/skills/mei-shared-resources/SKILL.md) |
-| See where a legacy file went | [Legacy source crosswalk](./docs/REFERENCE-GUIDE.md) |
-| Run the first pilot | [Pilot procedure](./tests/PILOT.md) |
+| Maintain this repository with GitHub Copilot | [Copilot maintainer bootstrap](./taskmasterAgentBootstrap.md) |
+| See where a migrated source file went | [Source crosswalk](./docs/REFERENCE-GUIDE.md) |
+| Test the plugins on synthetic files | [Pilot procedure](./tests/PILOT.md) |
 | See what is still undecided | [Open items](./OPEN-ITEMS.md) |
 
-## What is in the library
+## What is in the plugins
 
-Everything Claude loads is in `plugins/mei`. Its `skills/` folder holds 80 Claude skills, each in its own folder. Fifty are technical topics: `SKILL.md` (formulas, tables, checks, output template, worked examples) and `TASKS.md` (20 ready-made requests). Fifteen add Electrical, I&C or Civil content to one agent. Three domain briefs list the inputs, sanity-check ranges and governing documents for Electrical, I&C and adjacent specialty systems. The rest are firm-wide rules and procedures. Its `agents/` folder holds the six agents. The [catalog](./docs/BRAIN-CATALOG.md) and the [standards index](./docs/STANDARDS-INDEX.md) show how they group.
+- **`mei`**: 19 skills. An entry skill that tells Claude which skill a request needs; the firm's engineering rules; a coordination skill for planning, verifying and record keeping; five role skills for drawings, document comparison, working papers, specifications and submittal review, each with Electrical, I&C and Civil content; and skills for project records, document control, finding files, project setup, QA/QC, firm task templates and firm resources.
+- **`mei-library`**: one skill holding 50 technical topics. Each topic has a method file (formulas, tables, checks, output template, worked examples) and 20 ready-made task templates. Three briefs list the inputs, sanity-check ranges and governing documents for Electrical, I&C and adjacent specialty systems.
+
+Claude sees only a short list of the 20 skills until a request needs one. It then reads that skill, and opens a topic or a discipline file only when the skill points to it.
 
 ## Getting good results
 
@@ -24,18 +29,12 @@ Everything Claude loads is in `plugins/mei`. Its `skills/` folder holds 80 Claud
 - Start with the facts: nameplate data, one-line notes, panel schedules, meter or utility data, or the PDF or Excel file itself.
 - Name the deliverable format you need: calculation report, panel schedule, one-line description, table, Word or Excel file.
 - Ask for the calculation and a sanity check when the stakes are high: fault current, arc flash, grounding, conductor sizing.
-- You can ask for a task by its ID from a topic's `TASKS.md`, for example `feeder` or `vdrop`.
+- You can ask for a task by its ID from a topic's task templates, for example `feeder` or `vdrop`.
 - Iterate: "re-run at 208 V", "turn this into a client report".
-
-## How Claude uses these files
-
-- The repository root is a Claude marketplace named `mbroh`. It offers one plugin, `mei`, in `plugins/mei`. Each file in its `agents/` folder is an agent definition. `taskmaster` is the agent an engineer talks to; it dispatches `cad`, `conflict-detection`, `generalist`, `specifications` and `submittal-review`.
-- Each folder in its `skills/` folder is a Claude skill, and the folder name is the skill's name. Agents load skills by name, several at a time: a discipline skill on top of the agent's brain, then the topic skills the task needs.
-- Sub-agent dispatch runs in Claude Code. In a claude.ai chat or Project, TaskMaster hands the engineer a packet to run in a new chat instead.
-- Installing the plugin for a project is described in [Claude Project setup](./plugins/mei/skills/mei-project-setup/SKILL.md).
+- Keep one conversation to one deliverable. The project's records, not the conversation, carry the project forward.
 
 ## Versions
 
-Nobody types a version number. The plugin's version is the Git commit it was installed from, so engineers receive each commit at their next session. A project file's version is its SHA-256 hash; the labels people use (90% submittal, revision C) are still assigned by people when something is issued. The [system map](./docs/SYSTEM-MAP.md) explains both.
+Nobody types a version number. The skills' version is the Git commit; a push to this repository reaches every member. A project file's version is its SHA-256 hash; the labels people use (90% submittal, revision C) are still assigned by people when something is issued.
 
-**Don't upload the repository as a bundle.** Claude loads only `plugins/mei`, and TaskMaster names the skills each task needs. Open questions and deferred work are tracked in [OPEN-ITEMS.md](./OPEN-ITEMS.md). Project records and client material belong in their approved project workspace, not in this repository. Before committing or distributing, confirm internal sharing and licensing with the owner.
+Project records and client material belong in the project's workspace on SharePoint, never in this repository.

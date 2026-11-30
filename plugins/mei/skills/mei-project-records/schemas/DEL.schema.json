@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEI deliverable record (DEL)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "discipline", "deliverable_type", "status", "created_at", "created_by", "updated_at", "updated_by", "history"],
+  "properties": {
+    "id": { "type": "string", "pattern": "-DEL-[0-9]{3,}$", "description": "Record ID. Also the file name, without .json." },
+    "type": { "const": "DEL" },
+    "title": { "type": "string" },
+    "discipline": { "type": "string", "enum": ["Electrical", "Instrumentation", "Civil"] },
+    "deliverable_type": { "type": "string", "description": "Drawing set, specification section, calculation, report, I/O list, OPCC, submittal response." },
+    "milestone": { "type": ["string", "null"] },
+    "owner": { "type": ["string", "null"] },
+    "reviewer": { "type": ["string", "null"] },
+    "status": { "type": "string" },
+    "due": { "type": ["string", "null"], "description": "Date, YYYY-MM-DD." },
+    "canonical_doc_id": { "type": ["string", "null"], "description": "DOC record of the canonical document." },
+    "created_at": { "type": "string", "format": "date-time", "description": "ISO 8601 with offset." },
+    "created_by": { "type": "string", "description": "Person who accepted the record." },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "history": { "type": "array", "description": "One entry per change, newest last.", "items": { "type": "object", "additionalProperties": false, "required": ["at", "by", "change"], "properties": { "at": { "type": "string", "format": "date-time" }, "by": { "type": "string" }, "change": { "type": "string" }, "source": { "type": ["string", "null"] } } } }
+  }
+}

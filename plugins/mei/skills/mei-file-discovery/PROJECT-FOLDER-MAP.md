@@ -1,6 +1,6 @@
 # MEI project folder map
 
-This is the portable record of the firm's `Project Folder Template_Current` on the P drive, reconciled with the 2025-06-16 filing-system workbook. It lists 75 folders, including empty ones. Indentation indicates parents; spacing and capitalization within names are literal. The template folder as copied on 2026-11-25 held 77 folders; the two that are not listed, and two that are numbered differently, are under Variations. Use this map to recognize candidates, not to assume a live project's layout or provision directories. Use [File Discovery](SKILL.md) for lookup.
+This is the portable record of the firm's `Project Folder Template_Current` on the P drive, reconciled with the 2025-06-16 filing-system workbook. It lists 75 folders, including empty ones. Indentation indicates parents; spacing and capitalization within names are literal. The template folder as first copied held 77 folders; the two that are not listed, and two that are numbered differently, are under Variations. Use this map to recognize candidates, not to assume a live project's layout or provision directories. Use [File Discovery](SKILL.md) for lookup.
 
 ```text
 1.0 Project Management
@@ -166,6 +166,6 @@ Files kept in the template folder itself: the filing workbook and its PDF in the
 ### Variations and source files
 
 - The workbook uses `1.9.1` and `1.9.2` for utility leaves; the materialized tree uses `1.10.1` and `1.10.2` under Power Company. Do not repair or disambiguate by number alone.
-- The tree above shows `2.4.1 Forms` and `2.4.2 Requirements` under `2.4 Other communications`. In the template folder as copied on 2026-11-25 those two folders were named `2.3.1 Forms` and `2.3.2 Requirements`, and `3.0 Specifications` also held a `Laptop Backup 2022-06-08\Desktop` branch. Live projects created from the template may carry either numbering and may carry the backup branch. Search for both names; never search, use or provision the backup branch.
+- The tree above shows `2.4.1 Forms` and `2.4.2 Requirements` under `2.4 Other communications`. In earlier copies of the template those two folders were named `2.3.1 Forms` and `2.3.2 Requirements`, and `3.0 Specifications` also held a `Laptop Backup 2022-06-08\Desktop` branch. Live projects created from the template may carry either numbering and may carry the backup branch. Search for both names; never search, use or provision the backup branch.
 - The workbook lists a separate `7.9 Field Orders`; the folder tree combines Change Orders and Field Orders. Search both names as appropriate. Spaces, punctuation, and wording such as `Electrical` / `Electrical Design` also vary.
 - The template folder held 14 files when copied: the filing workbook and its PDF, two Contract Center shortcuts, two kick-off form revisions (one marked old and outdated), one OPCC workbook, one meeting minutes template and six operating-system metadata files. Field lists for the forms are in `mei-project-records`.

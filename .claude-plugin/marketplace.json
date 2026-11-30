@@ -8,7 +8,12 @@
     {
       "name": "mei",
       "source": "./plugins/mei",
-      "description": "MEI engineering agents and skills: the taskmaster agent, five specialist agents, and the skills they load for Electrical and Instrumentation & Controls work on Transportation and Water/Wastewater projects."
+      "description": "MEI engineering skills for Electrical and Instrumentation & Controls work on Transportation and Water/Wastewater projects: firm rules, role procedures, document control and project records, with optional specialist agents."
+    },
+    {
+      "name": "mei-library",
+      "source": "./plugins/mei-library",
+      "description": "MEI technical library: 50 electrical, I&C, specialty-system and practice topics with their task templates, and three discipline briefs."
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One line of _mei/index.jsonl",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "status", "title", "updated_at"],
+  "properties": {
+    "id": { "type": "string" },
+    "type": { "type": "string", "enum": ["DEL", "DOC", "REQ", "DEC", "INT", "ISS", "TSK", "FND"] },
+    "status": { "type": "string" },
+    "title": { "type": "string", "description": "The record's summary field: DEL title, DOC title, REQ document, DEC decision, INT item, ISS question_or_problem, TSK role and deliverable_id, FND observation." },
+    "owner": { "type": ["string", "null"], "description": "Owner, decided_by, reviewer or proposed_owner, where the type has one." },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

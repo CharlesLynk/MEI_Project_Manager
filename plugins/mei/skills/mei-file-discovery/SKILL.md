@@ -2,9 +2,9 @@
 name: mei-file-discovery
 description: Find project files on the MEI P drive - search rules by document purpose, milestone and authority, the standard project folder template (PROJECT-FOLDER-MAP.md), known numbering conflicts, variations observed in live projects, and the legacy Electrical 00-16 workspace layout. Use when asked to locate a drawing, specification, calculation, submittal or other project record, or to interpret a project folder path.
 ---
-# File discovery for MEI agents
+# File discovery
 
-Use this playbook when TaskMaster or a specialist must locate project files. Use the [folder map](PROJECT-FOLDER-MAP.md) as a starting point and the document-control rules (`mei-document-control`) to verify authority. Search only within the named project and its approved NAS/SharePoint locations.
+Use this playbook to locate project files. Use the [folder map](PROJECT-FOLDER-MAP.md) as a starting point and the document-control rules (`mei-document-control`) to verify authority. Search only within the named project and its approved NAS/SharePoint locations.
 
 ## Search in this order
 

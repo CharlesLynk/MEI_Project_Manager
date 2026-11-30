@@ -1,4 +1,4 @@
 {
   "name": "mei",
-  "description": "MEI engineering agents and skills: the taskmaster agent, five specialist agents, and the skills they load for Electrical and Instrumentation & Controls work on Transportation and Water/Wastewater projects."
+  "description": "MEI engineering skills for Electrical and Instrumentation & Controls work on Transportation and Water/Wastewater projects: firm rules, role procedures, document control and project records, with optional specialist agents. The technical library is the separate plugin mei-library."
 }

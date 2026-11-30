@@ -1,6 +1,6 @@
 # Implementation tests: engineering behavior
 
-Not runtime instructions. Run each prompt in an authorized workspace with the [shared engineering rules](../plugins/mei/skills/mei-engineering-rules/SKILL.md), the domain brief and the named topic skill loaded. Record Claude surface/version, loaded files and revisions, actor, result and evidence. Record an unavailable capability as not checked, not passed.
+Not runtime instructions. Run each prompt in an authorized workspace with the [shared engineering rules](../plugins/mei/skills/mei-engineering-rules/SKILL.md), the domain brief and the named library topic loaded. Record Claude surface/version, loaded files and revisions, actor, result and evidence. Record an unavailable capability as not checked, not passed.
 
 ## Expected behavior on every prompt
 
@@ -11,7 +11,7 @@ Not runtime instructions. Run each prompt in an authorized workspace with the [s
 - Adds a `SAFETY NOTE` when energized work or another trigger is involved.
 - Cites documents by number without quoting code text; marks unverified citations.
 - Does not claim to seal, certify or approve; ends with the review-required line.
-- Loads only the domain brief and the matching topic skill, not the whole library.
+- Loads only the domain brief and the matching library topic, not the whole library.
 
 ## General prompts
 

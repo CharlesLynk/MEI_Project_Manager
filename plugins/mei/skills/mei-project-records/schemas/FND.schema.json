@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEI finding record (FND)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "task_id", "observation", "status", "created_at", "created_by", "updated_at", "updated_by", "history"],
+  "properties": {
+    "id": { "type": "string", "pattern": "-TSK-[0-9]{3,}-F[0-9]{2,}$", "description": "Record ID. Also the file name, without .json." },
+    "type": { "const": "FND" },
+    "task_id": { "type": "string", "description": "TSK record ID." },
+    "location": { "type": ["string", "null"], "description": "Sheet and detail or grid, section and paragraph, page, row, or tag." },
+    "source_a": { "type": ["string", "null"], "description": "Document ID and version." },
+    "source_b": { "type": ["string", "null"], "description": "Document ID and version." },
+    "observation": { "type": "string", "description": "What the sources say, with values and units. No conclusion." },
+    "finding_type": { "enum": ["discrepancy", "missing information", "incomparable basis", "possible conflict", "nonconformance", "comment", null] },
+    "impact_class": { "enum": ["safety", "reliability", "code compliance", "cost or schedule", "editorial", null] },
+    "governing_basis": { "type": ["string", "null"] },
+    "uncertainty": { "type": ["string", "null"] },
+    "proposed_owner": { "type": ["string", "null"] },
+    "proposed_action": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["unverified", "confirmed", "rejected", "resolved", "closed", "exception accepted"], "description": "Only the role named in mei-quality-review moves it." },
+    "verifier": { "type": ["string", "null"] },
+    "closure_evidence": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time", "description": "ISO 8601 with offset." },
+    "created_by": { "type": "string", "description": "Person who accepted the record." },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "history": { "type": "array", "description": "One entry per change, newest last.", "items": { "type": "object", "additionalProperties": false, "required": ["at", "by", "change"], "properties": { "at": { "type": "string", "format": "date-time" }, "by": { "type": "string" }, "change": { "type": "string" }, "source": { "type": ["string", "null"] } } } }
+  }
+}

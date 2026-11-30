@@ -1,20 +1,21 @@
 ---
 name: mei-task-packet
-description: The contract between TaskMaster and a dispatched specialist - task packet format, result report format, finding fields, check statuses and impact classes. Load with every dispatched task, in TaskMaster and in the specialist.
+description: The written statement of one MEI task and what comes back - task packet format, result report format, finding fields, check statuses and impact classes. Use when scoping a deliverable task, handing a task to a specialist or another conversation, or reporting a result.
 ---
 # Task packet and result report
 
-TaskMaster writes the packet. The specialist works only from the packet and the files it names, and returns the result report. Nothing outside the packet is in scope.
+The packet states one task before the work starts: what is wanted, from which sources at which versions, under which constraints, and how the result will be checked. Whoever does the work (you in this conversation, a delegated specialist, another conversation) works only from the packet and the files it names, and returns the result report. Nothing outside the packet is in scope. Writing the packet is part of `mei-coordination`.
 
 ## Task packet
 
 ```text
 TASK        <project number>-TSK-<nnn>   revision <n>
-ROLE        CAD | Conflict Detection | Generalist | Specifications | Submittal Review
+ROLE        CAD | Conflict Detection | Working Papers | Specifications | Submittal Review
 DISCIPLINE  Electrical | Instrumentation | Civil
 MARKET      Water/Wastewater | Transportation
 PHASE       30% | 60% | 90% | 100% | Addendum | Bid | Construction | Record
 RISK        low | medium | high
+MODE        inline | delegated | hand-off
 
 OBJECTIVE
   One deliverable or one decision, in one sentence.
@@ -31,10 +32,11 @@ SOURCES
   <DOC id> | title | locator | version (sha256, plus label or date) | authority (controlling / reference / superseded)
 
 LOAD
-  Skills by exact name, in layer order: mei-engineering-rules, mei-task-packet,
-  the discipline skill or skills (<agent>-electrical | -instrumentation | -civil), the domain brief,
-  mei-markets, the topic skills for this task. Supporting files by skill and file name.
-  Nothing else.
+  By exact name, in layer order: mei-engineering-rules, mei-task-packet,
+  the role skill (mei-cad | mei-conflict-detection | mei-working-papers | mei-specifications | mei-submittal-review),
+  its discipline file or files (electrical.md | instrumentation.md | civil.md),
+  from mei-library the domain brief and the topics for this task, and mei-markets.
+  Supporting files by skill and file name. Nothing else.
 
 IN SCOPE
   Equipment tags, sheets, sections, areas or rows covered.
@@ -58,23 +60,23 @@ REVIEWER
   Named engineer who verifies the result.
 
 STOP AND RETURN BLOCKED IF
-  Conditions specific to this task, in addition to the agent brain's.
+  Conditions specific to this task, in addition to the role skill's.
 ```
 
 Packet rules:
 
 - One objective per packet. A second deliverable is a second packet.
 - Every source has a version as defined in `mei-document-control`: its hash, plus the label and date where they exist. If a hash cannot be taken, give the label or date and add `not hashed`. A source with none of these is listed as `version unknown` and cannot support a `pass`.
-- A packet is immutable once sent. A change of scope or source is a new revision of the packet. The packet revision counts re-issues of one task; it is not a file version.
-- The specialist does not receive the project database, other packets, or chat history.
-- Where the session has file access, the packet and its result report are saved as `packet-r<n>.md` and `result-r<n>.md` in the task's folder in the project workspace (`mei-project-setup`).
+- A packet does not change once the work has started. A change of scope or source is a new revision of the packet. The packet revision counts re-issues of one task; it is not a file version.
+- A specialist or a hand-off conversation receives the packet and nothing else: not the project records, other packets, or this conversation.
+- Where the session has file access, the packet and its result report are saved as `packet-r<n>.md` and `result-r<n>.md` in the task's folder in the project workspace (`mei-project-records`).
 
 ## Result report
 
 ```text
 RESULT      <task id> revision <n>
 OUTCOME     completed | partial | blocked
-ROLE / DISCIPLINE
+ROLE / DISCIPLINE / MODE
 
 DELIVERABLE
   Locator and file name, or the content inline. Marked "Draft - Not for Issue".
@@ -99,7 +101,7 @@ INTERFACE IMPACTS
   Discipline | item (tag, sheet, section) | what changes or must be confirmed
 
 PROPOSED RECORD UPDATES
-  Decision, issue or interface entries for TaskMaster to propose. Never written by the specialist.
+  Decision, issue or interface records to propose to the engineer. Written to the project records only after the engineer accepts, never by a delegated specialist.
 
 OPEN INPUTS
   What is still needed, and from whom.

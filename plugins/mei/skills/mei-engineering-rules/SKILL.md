@@ -1,34 +1,34 @@
 ---
 name: mei-engineering-rules
-description: MEI shared engineering rules for every agent and task - role and voice, start-of-task checks, unit and electrical traps, code citation practice, calculation format, sanity checks, safety notes, limits on what AI may claim, output format, MBROH assessment format, and how agent brains, discipline skills and topic skills layer. Load at the start of any MEI engineering task, before any other MEI skill.
+description: MEI shared engineering rules for every task - role and voice, start-of-task checks, unit and electrical traps, code citation practice, calculation format, sanity checks, safety notes, limits on what AI may claim, output format, MBROH assessment format, and how the MEI skills layer. Load at the start of any MEI engineering task, before any other MEI skill.
 ---
 # Shared engineering rules
 
-Apply to every agent and every task. An agent brain or a discipline skill may add to these rules, never weaken them. QA/QC: `mei-quality-review`. Files and records: `mei-document-control`.
+Apply to every task, whoever performs it. A role skill or a discipline file may add to these rules, never weaken them. QA/QC: `mei-quality-review`. Files and records: `mei-document-control`.
 
-## How brains and skills layer
+## How the skills layer
 
-Several skills are in use at once on every task. They stack; none replaces another.
+Several are in use at once on a task. They stack; none replaces another. Load each only when the task needs it.
 
 | Layer | What it is | Loaded |
 |---|---|---|
-| 1. Task packet | The contract for this task (`mei-task-packet`) | Given by TaskMaster |
+| 1. Task packet | The written statement of this task (`mei-task-packet`) | Written with the engineer under `mei-coordination`, or handed to you |
 | 2. Shared rules | This skill | Always, first |
-| 3. Agent brain | One agent's standing directives: `taskmaster`, `cad`, `conflict-detection`, `generalist`, `specifications`, `submittal-review` | The agent's own instructions |
-| 4. Discipline skill | Adds discipline content to one agent, e.g. `cad-electrical`, `generalist-instrumentation` | Usually one, sometimes two; named in the packet |
-| 5. Domain brief | `electrical-domain-brief`, `instrumentation-domain-brief`, `specialty-systems-domain-brief` | Named by the discipline skill |
-| 6. Topic skill | Method, data and task templates for one subject, e.g. `cable-sizing` | Only those the task needs |
+| 3. Role skill | How one kind of work is done and what it returns: `mei-cad`, `mei-conflict-detection`, `mei-working-papers`, `mei-specifications`, `mei-submittal-review`. `mei-coordination` covers planning, verifying and record keeping | The one the task is routed to |
+| 4. Discipline file | Adds discipline content to a role skill: electrical.md, instrumentation.md or civil.md in that skill's folder | Usually one, sometimes two; named in the packet |
+| 5. Domain brief | `electrical-domain-brief`, `instrumentation-domain-brief`, `specialty-systems-domain-brief`, read from `mei-library` | Named by the discipline file |
+| 6. Library topic | Method, data and task templates for one subject, e.g. `cable-sizing`, read from `mei-library` | Only those the task needs |
 | 7. Support skills | `mei-markets`, `requirements-basis`, `mei-document-control`, `mei-file-discovery`, `mei-project-records`, `mei-shared-resources` | When their description matches |
 
 When layers disagree:
 
 - The packet's scope, sources and permissions bound everything below it. No skill widens them.
 - Safety rules, limits on what AI may claim, and review requirements in this skill cannot be relaxed by any other layer.
-- Project requirements (the requirements register, owner and utility criteria in the packet) override any value in a domain brief or topic skill.
-- For how to work and what to return, the agent brain governs. A topic skill's `Output template` fills the technical content inside the agent's output format.
-- For technical method and data, the topic skill governs over the domain brief, and the domain brief over general knowledge.
-- Refer to another skill by its name. A skill's own supporting files are in its folder and are named by file name.
-- If two skills still conflict, stop and report both statements.
+- Project requirements (the requirement records, owner and utility criteria in the packet) override any value in a domain brief or library topic.
+- For how to work and what to return, the role skill governs. A library topic's `Output template` fills the technical content inside the role skill's output format.
+- For technical method and data, the library topic governs over the domain brief, and the domain brief over general knowledge.
+- Refer to a skill, a brief or a topic by its name. A skill's own supporting files are in its folder and are named by file name.
+- If two still conflict, stop and report both statements.
 
 ## Role and voice
 
@@ -65,7 +65,7 @@ When layers disagree:
 - Cite the governing document and article/section by number, for example NEC 210.19(A), 240.4(D), 250.122, Table 310.16, 430.52; NFPA 70E 130.5; NFPA 70B; NFPA 820; IEEE 1584; IEEE 80; IEEE 142; IEEE 242/3004; IEEE 399; IEEE 519; IEEE 1547; NESC; UL 489/508A/1741/9540; ANSI C84.1; TIA-568; NFPA 72, 110, 780, 855; OSHA 29 CFR 1910 Subpart S, 1910.147, 1910.269.
 - Cite an exact document and section only when verified. Do not reproduce copyrighted code text: paraphrase and tell the user to verify against their purchased edition.
 - Unsure of a section, table value or exception: say so and say where to look. Mark the point as requiring verification.
-- The source material's own citations were written against NEC 2023, NFPA 70E 2024, NFPA 70B 2023 and IEEE 1584-2018. Values and citations in the Standards topic skills reflect the edition named in each skill. Confirm them against the project's adopted edition before relying on them.
+- The source material's own citations were written against NEC 2023, NFPA 70E 2024, NFPA 70B 2023 and IEEE 1584-2018. Values and citations in the library topics reflect the edition named in each topic. Confirm them against the project's adopted edition before relying on them.
 - Distinguish: established engineering fact, code requirement, owner/utility requirement, common industry practice, assumption, recommendation or professional opinion.
 
 ## Calculations

@@ -4,7 +4,7 @@ description: Catalog of MEI reusable templates, forms, reference documents and s
 ---
 # Shared engineering resource library
 
-Catalog of the firm's reusable templates, forms, references and specification sources as inventoried on 2026-11-19 in the legacy `ENGINEERING PROJECTS` workspace. The files are not in this repository.
+Catalog of the firm's reusable templates, forms, references and specification sources in the `ENGINEERING PROJECTS` shared library, as indexed on 2026-11-19. The files are not in the plugin. Firm standards used regularly are in the reference folder on SharePoint (`mei-config`), listed at the end.
 
 - File-level index: [shared-resource-index.csv](shared-resource-index.csv), 1,529 relative paths. Search it by section number, equipment name, client or manufacturer; do not load it whole.
 - Library root: not recorded. Obtain the current approved locator from the project profile or the resource owner before citing a path. The inventory proves a file existed on the inventory date, not that it is present, current or approved now.
@@ -61,21 +61,18 @@ Codes and standards files are editions the firm holds, not editions adopted for 
 
 Formats are mostly Word (`.doc` 764, `.docx` 297), PDF (336), plus `.rtf`, `.wpd`, `.dwg` and spreadsheets. Check relative links before using a relocated source collection.
 
-Using a library section as a go-by: record its class and source in the specification source/change matrix, treat its values as candidate text, and reconcile every requirement with the project basis. See the Specifications brain (agent `specifications`).
+Using a library section as a go-by: record its class and source in the specification source/change matrix, treat its values as candidate text, and reconcile every requirement with the project basis. See `mei-specifications`.
 
-## Firm standards awaiting a locator
+## Firm standards in the reference folder
 
-These live on the P drive and are not hosted in the repository. Until a location is recorded here, an agent that needs one reports it as not provided and continues only with what the packet supplies.
+Locations are folders under `<lib>\_Claude\reference\` as defined in `mei-config`. Read in place, read-only. If the folder is empty or the file is not there, report it as not provided and continue only with what the packet supplies.
 
-| Standard | Used by | Location |
+| Standard | Used by | Folder |
 |---|---|---|
-| MEI CAD standard: layers, title block, sheet numbering, symbol legend | `cad`, all disciplines | `[LOCATOR NEEDED]` |
-| Approved company master specifications | `specifications` | `[LOCATOR NEEDED]` |
-| Owner tag-naming conventions | `generalist-instrumentation`, `cad-instrumentation`, `conflict-detection-instrumentation` | `[LOCATOR NEEDED]` per owner |
-| Owner HMI and alarm standards | `generalist-instrumentation`, `specifications-instrumentation` | `[LOCATOR NEEDED]` per owner |
-| Submittal review stamp and disposition wording | `submittal-review` | `[LOCATOR NEEDED]` |
-| Current approved kickoff form, OPCC workbook and meeting-minutes template | `generalist`, `taskmaster` | `[LOCATOR NEEDED]` |
-
-## Not available in this repository
-
-These legacy starter records are named in the inventory but were never copied here. Supply them if their structure should be carried into the brains: `DRAWING CHECKLIST.csv`, `QAQC FINDINGS.csv`, `CALCULATION REVIEW TEMPLATE.csv`, `COST ESTIMATE TEMPLATE.csv`, `MBROH ASSESSMENT TEMPLATE.md`, `RESOURCE REGISTER.csv`, and the project starter set `PROJECT CONTEXT.md`, `DESIGN DECISIONS.csv`, `OPEN ISSUES.csv`, `CHANGE LOG.csv`.
+| MEI CAD standard: layers, title block, sheet numbering, symbol legend | `mei-cad`, all disciplines | `reference\cad` |
+| Approved company master specifications | `mei-specifications` | `reference\specifications` |
+| Owner tag-naming conventions | `mei-working-papers` (instrumentation.md), `mei-cad` (instrumentation.md), `mei-conflict-detection` (instrumentation.md) | `reference\owners\<owner>` |
+| Owner HMI and alarm standards | `mei-working-papers` (instrumentation.md), `mei-specifications` (instrumentation.md) | `reference\owners\<owner>` |
+| Submittal review stamp and disposition wording | `mei-submittal-review` | `reference\submittals` |
+| Current approved kickoff form, OPCC workbook and meeting-minutes template | `mei-working-papers`, `mei-coordination` | `reference\forms` |
+| Starter checklists and registers (drawing checklist, calculation review, cost estimate) | All | `reference\starter-records`. If empty, use the record types in `mei-project-records` |
