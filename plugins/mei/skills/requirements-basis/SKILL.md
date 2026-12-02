@@ -4,6 +4,8 @@ description: Establish and record which codes, standards, owner criteria and uti
 ---
 # Requirements basis
 
+Runs in: either.
+
 | Authority | Evidence needed |
 |---|---|
 | Legal adoption or permitting | Jurisdiction, adopted document and edition, effective date where relevant, local amendments and applicability to the specific scope |

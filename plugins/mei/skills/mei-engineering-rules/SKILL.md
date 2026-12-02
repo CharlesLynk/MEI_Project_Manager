@@ -4,6 +4,8 @@ description: MEI shared engineering rules for every task - role and voice, start
 ---
 # Shared engineering rules
 
+Runs in: either.
+
 Apply to every task, whoever performs it. A role skill or a discipline file may add to these rules, never weaken them. QA/QC: `mei-quality-review`. Files and records: `mei-document-control`.
 
 ## How the skills layer

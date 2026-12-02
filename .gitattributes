@@ -1,0 +1,2 @@
+# mei-p.ps1 is Authenticode-signed. Git must store and check out its exact bytes: a changed line ending breaks the signature.
+*.ps1 -text

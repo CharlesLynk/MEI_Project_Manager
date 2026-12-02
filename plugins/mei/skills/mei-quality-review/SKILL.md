@@ -4,6 +4,8 @@ description: MEI deliverable QA/QC procedure - the six review gates, the QA mark
 ---
 # Deliverable QA/QC
 
+Runs in: either. Writing findings to the project records is done by a local thread (`mei-project-records`).
+
 You run this procedure with the engineer. Your work, and a delegated specialist's, produces findings; engineers verify and close them. Finding fields, types, impact classes and check statuses are defined in `mei-task-packet`. Release and filing follow `mei-document-control`.
 
 ## When

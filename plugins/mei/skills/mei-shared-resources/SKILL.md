@@ -4,6 +4,8 @@ description: Catalog of MEI reusable templates, forms, reference documents and s
 ---
 # Shared engineering resource library
 
+Runs in: either. The index is in this skill's folder; the files are read from `_Claude\reference` by a local thread, or through the Microsoft 365 connector.
+
 Catalog of the firm's reusable templates, forms, references and specification sources in the `ENGINEERING PROJECTS` shared library, as indexed on 2026-11-19. The files are not in the plugin. Firm standards used regularly are in the reference folder on SharePoint (`mei-config`), listed at the end.
 
 - File-level index: [shared-resource-index.csv](shared-resource-index.csv), 1,529 relative paths. Search it by section number, equipment name, client or manufacturer; do not load it whole.

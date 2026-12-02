@@ -4,6 +4,8 @@ description: Find project files on the MEI P drive - search rules by document pu
 ---
 # File discovery
 
+Runs in: local. Only a local thread reaches the P drive.
+
 Use this playbook to locate project files. Use the [folder map](PROJECT-FOLDER-MAP.md) as a starting point and the document-control rules (`mei-document-control`) to verify authority. Search only within the named project and its approved NAS/SharePoint locations.
 
 ## Search in this order

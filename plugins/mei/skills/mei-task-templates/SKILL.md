@@ -4,6 +4,8 @@ description: MEI firm task templates for building task packets for the firm's re
 ---
 # MEI task templates
 
+Runs in: either.
+
 Each template is a preset for a task packet (`mei-task-packet`). Pick one, fill the bracketed fields from the project records or registered documents, and copy its parts into the packet.
 
 - **Route** gives the role skill, its discipline file and the usual library topics. Replace `<discipline>` with `electrical`, `instrumentation` or `civil`.

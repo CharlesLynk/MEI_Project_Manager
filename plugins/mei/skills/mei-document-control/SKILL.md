@@ -1,91 +1,120 @@
 ---
 name: mei-document-control
-description: MEI document control - classify a file as SharePoint-native or NAS-native (P drive), identify a file version by its SHA-256 hash, pull working copies from the P drive into the project workspace and check them before push, review and release through the authorized publisher, the Mbroh file naming convention, record states, automation and script rules, and copy-and-verify migration. Use when a task locates, copies, names, versions, stages, pulls, pushes, publishes or migrates project files, or asks where a file should live or which version is current.
+description: MEI document control - classify a file as SharePoint-native or NAS-native (P drive), identify a file version by its SHA-256 hash, work on P drive files through mei-p.ps1 only (Mode A copy-out with check-out, publish, reject and check-in; Mode B work in place with open, close and rollback), the check-out register, expiry, issue and release by people, the Mbroh file naming convention, record states, automation and script rules, and copy-and-verify migration. Use when a task locates, copies, names, versions, checks out, publishes, opens or migrates project files, or asks where a file should live or which version is current.
 ---
 # Document control and project records
+
+Runs in: local. A cloud thread may read this skill to plan work, but every step that touches the P drive or the workspace runs in a local thread.
 
 ## Classify first
 
 Record deliverable ID, authority type, approved locator and revision, owner, and related shortcuts, work copies or issued copies. Unclear, conflicting or broken links go to the owner; never execute an unverified shortcut, repair it, or guess its target. Confirm targets through the approved interface and project profile.
 
 - **SharePoint-native:** Coauthor the canonical item according to owner rules. Reconcile a separately authorized draft into that item explicitly. Preserve existing P-drive shortcuts; do not replace them with a file or create a competing original. Put an issued snapshot on the NAS only if separately designated.
-- **NAS-native:** Stage an explicitly selected file and required dependencies in the approved team library, retaining the relative path (e.g. `3.0 Specifications\3.2 Spec Sections`). Record source and staged locators, revision/hash, verified bytes, owner and time. Reject path escapes, unexpected links/reparse points, unsupported paths, and an existing active draft. Do not mirror the whole project or sync the NAS itself. Find the library's local path as `mei-config` describes; do not assume `%OneDrive%`. The staging location is the project workspace defined in `mei-project-setup`; the steps are under Working copies below.
+- **NAS-native:** A file whose original is on the P drive. It is worked on only through `mei-p.ps1`, in the mode the mode table in `mei-config` gives it (Working on a P drive file, below). The work copy sits in the project workspace at the same relative path under `work\` (for example `work\3.0 Specifications\3.2 Spec Sections\...`). Do not mirror the whole project or sync the NAS itself. Reject path escapes, unexpected links and reparse points, and unsupported paths. Find the library's local path as `mei-config` describes; do not assume `%OneDrive%`. The workspace layout is in `mei-project-setup`.
 
 ## Version identity
 
 A file's version is the SHA-256 hash of its bytes. Nobody maintains a revision counter for a working file, and a version is never written into a file name (`_v2`, `rev3`, `final`).
 
-- Write a version as `sha256:` followed by the first 12 hexadecimal characters, lowercase, for example `sha256:3fa9c1d07b2e`. Manifests and records hold all 64 characters.
+- Write a version as `sha256:` followed by the first 12 hexadecimal characters, lowercase, for example `sha256:3fa9c1d07b2e`. Register entries and records hold all 64 characters.
 - Same hash means the same bytes. A different hash means the bytes changed. It does not prove the engineering content changed, because an Office or CAD save can rewrite metadata. Report it as changed, then compare the content.
 - Wherever a skill, packet, record or report asks for the revision of a file, give this version. Add the modified time as read, and the human label when one exists.
 - Human labels stay with people. The milestone (30%, 60%, 90%, 100%), the issue date, an addendum number, and the revision letter or number in a title block are assigned by the engineer or document controller when a document is issued. An issue record pairs the label with the hash of the exact bytes issued. Never invent, increment or infer a label.
 - SharePoint-native item: SharePoint's version history is the version record. Give its version label and modified time. When working from a downloaded or synced copy, also give the hash of the copy that was read.
-- Agents and skills: the version is the Git commit of the plugin (`mei-project-setup`).
+- Skills: the version is the Git commit of the plugins; the approved release is recorded in RELEASE.json (`mei-config`).
 
 Taking a hash:
 
 | Where | How |
 |---|---|
-| The desktop app, file in a granted folder | In the code sandbox: `sha256sum "<path>"`. If the sandbox cannot reach the folder, read the file with the file tools, hash what was read, and say so |
-| Claude Code on Windows | `Get-FileHash -Algorithm SHA256 -LiteralPath "<path>"` in PowerShell, or `certutil -hashfile "<path>" SHA256`. Inline command only |
-| Only an attached file | Hash the attachment. That identifies the attachment, not the file on the P drive or SharePoint. Say so |
+| Local thread, file on the P drive or in the workspace | `Get-FileHash -Algorithm SHA256 -LiteralPath "<path>"` in PowerShell, or `certutil -hashfile "<path>" SHA256`. Inline command only. `mei-p.ps1` records the hashes of every file it copies |
+| Cloud thread or a conversation with a code sandbox, file attached or read through a connector | `sha256sum "<path>"` on the copy. That identifies the copy, not the file on the P drive or SharePoint. Say so |
 | Neither | Ask the engineer to run the command above and paste the value. Until then give the label or date and add `not hashed` |
 
 Hashing reads the file; it does not open it in an application or change it. Hashing a cloud-only placeholder downloads it. A source with no hash, label or date is `version unknown` and cannot support a `pass`.
 
-## Working copies: pull, work, check, push
+## Working on a P drive file
 
-For a NAS-native file that will be changed. The P drive keeps the original. Work happens on a copy in the project workspace, at the same relative path. SharePoint keeps every intermediate save of the copy in its version history, so nothing is renamed to mark progress.
+The P drive holds the deliverables and technical documents, for everyone, including people who do not use AI. Only files ready for a person go there. Its protection today is the file server's own locking: an application locks the file it has open, others get read-only, and a lock clears when its connection drops. Both modes keep that locking and add version history in SharePoint and an activity log.
 
-Manifest: one JSON file per pulled file, `_mei\working-copies\<DOC id>.json` in the project workspace. Its schema is in `mei-project-records` (`schemas/working-copy.schema.json`).
+Every write to the P drive goes through `mei-p.ps1`, run from the project workspace as `& "${CLAUDE_PLUGIN_ROOT}\scripts\mei-p.ps1" <verb> <arguments>`. Every verb that writes to P is a command skill the engineer types: `mei-checkout`, `mei-publish`, `mei-reject`, `mei-checkin`, `mei-open`, `mei-close`, `mei-rollback`, and `mei-status` to see what is open. Each prints one line. Relay that line and do not re-explain the procedure. Never run those verbs yourself: when the engineer asks you to check out, publish, reject, check in, open, close or roll back, tell them which command to type. You run only `status` (preflight), `release` (preflight), `log` and `expire` with the PowerShell tool, and relay the line the same way.
 
-| Field | Content |
-|---|---|
-| `doc_id` | `DOC` record ID (`mei-project-records`) |
-| `relative_path` | Path below the project root, identical on both sides |
-| `source_locator` | Full P-drive path as verified |
-| `purpose` | `edit`, or `reference` for a file that is only read and never pushed |
-| `base_sha256` | Hash of the source when pulled; after a push, the hash that was pushed |
-| `base_bytes` | Size in bytes at that time |
-| `source_modified` | Modified time of the source at that time |
-| `pulled_by`, `pulled_at` | Person and time |
-| `state` | `pulled`, `pushed`, `released` or `abandoned` |
-| `approved_sha256`, `approved_by` | The candidate the reviewer approved, and who |
-| `pushed_by`, `pushed_at` | Publisher and time |
-| `prior_recovery` | Where the version that was replaced can be recovered from |
+The mode of a file comes from the mode table in `mei-config`. Never choose it.
 
-Steps:
+| | Mode A: copy-out (default) | Mode B: work in place |
+|---|---|---|
+| For | Stand-alone files Claude edits: .docx, .xlsx, .csv, .md, .txt, PDF markups | Files that only work at their P location or in their native tool: CAD drawings with xrefs, sheet sets, Revit, PLC and HMI projects under `5.4 Programming`, files with relative links |
+| Edited by | Claude, on the work copy in SharePoint | The engineer, or Claude through CAD or engineering tools installed on the engineer's computer, on the P file |
+| Lock | Read-only flag on the P file plus a register entry | The application's own lock (AutoCAD's `.dwl`), as today, plus a register entry |
+| Version history | A SharePoint version of the work copy at every accepted publish | SharePoint versions of the work copy when the session opens and when it closes |
+| Overwrite guard | Before publishing, the P file must match its fingerprint from check-out or the last publish | Before a rollback, the P file must match its fingerprint at close |
 
-1. **Pull.** The engineer names the files. Refuse a file that already has an entry in state `pulled` whose working copy differs from its base: that is an active draft. Copy the file and its required dependencies to the same relative path in the workspace. Hash the source and the copy; they must match. Write the entry. The engineer makes the copy, or you do on the engineer's instruction where the session can read the P drive and write the workspace. A delegated specialist never pulls.
-2. **Work.** Change only the working copy. Do not rename it. One editor at a time.
-3. **Check.** At any time, and always before review and before push, hash the working copy and the source and compare each with `base_sha256`:
+### Mode A: copy-out
 
-   | Working copy | Source on the P drive | Status | Action |
-   |---|---|---|---|
-   | Same as base | Same as base | unchanged | Nothing to push |
-   | Differs | Same as base | ready | Review, then push |
-   | Same as base | Differs | source moved | Pull again; the entry takes the new base |
-   | Differs | Differs | conflict | Stop. Both sides changed. The document owner reconciles. Nothing is overwritten |
-   | Any | Missing or unreadable | blocked | Stop and report |
+1. **Check out** (`mei-checkout <file>`). The script refuses if the file is Mode B, already registered, read-only on P without a register entry, open in an application, too long a path for Windows or SharePoint, or if `work\<file>` already exists and differs from P. Otherwise it sets the P file read-only, creates the register entry (only if absent), copies the file to `work\<file>`, checks the two hashes match, and logs it.
+2. **Edit** only the `work\` copy. Never edit the P file in Mode A. Do not rename the work copy. Intermediate saves stay in SharePoint's version history.
+3. **Publish** (`mei-publish [file ...]`) only after the engineer accepts a change. With no file named, it publishes every file the engineer has checked out whose work copy differs from P. For each file the script requires the P file to still match its fingerprint, waits for OneDrive to upload the work copy, keeps the version being replaced, copies the work copy to P, checks the hash on P, sets read-only again and records the new fingerprint.
+4. **Reject** (`mei-reject <file>`, typed by the engineer). If the change was not published, the work copy is restored from P. If the last publish is the one rejected and P still holds it, the version it replaced is put back on P and in the work copy. If P was changed outside the check-out (publish refuses), reject drops the unpublished change and takes P's new content as the work copy and fingerprint; this is how the engineer accepts the other change. The script waits for OneDrive before overwriting a work copy, so the rejected version stays in SharePoint's version history. Only one step back is kept; earlier versions are recovered from SharePoint version history by a person.
+5. **Check in** (`mei-checkin [file ...]`) when the engineer is done: a final publish if the work copy still differs from P (typing the command is the engineer's acceptance), read-only cleared if P matches the fingerprint, the entry closed. The work copy stays in the workspace. To give up a check-out without publishing: `mei-reject`, then `mei-checkin`.
 
-4. **Review.** The review candidate is the working copy at one hash. The reviewer's approval names that hash. Any later save changes the hash, and the approval no longer applies.
-5. **Push.** Only the authorized human publisher pushes, under Review and release below. You prepare the push list: relative path, source locator, base hash, approved hash, approval, and the status from Check. The publisher repeats Check inside the publish window, secures the version being replaced, copies the candidate, hashes the destination, and confirms it equals the approved hash. Then the entry takes the pushed hash as its new base, and the `DOC` record takes it as the current version.
-6. **Release the working copy.** After a verified push set the state to `released`. Use **Free up space**, not **Delete**, on the local copy.
+What a check-out means: one writer per P file. The read-only flag on P is a signal everyone on the share sees at once (Office opens the file read-only, another MEI check-out is refused); it does not stop reading or copying, and a person with write rights can clear it. The register entry tells MEI users who holds the file. The fingerprint check at publish is what makes it safe: a P file changed by anyone else is never overwritten. Keep check-outs short: check out, change, publish, check in.
 
-A SharePoint-native file is not pulled or pushed. The canonical item stays where it is. Work on a separately authorized draft copy in the workspace, recorded with the canonical item's version label, its modified time, and the hash of the copy taken. The owner reconciles the draft into the canonical item. If the canonical item's version label has changed since the copy was taken, treat it as source moved or conflict in the table above.
+### Mode B: work in place
+
+1. **Open** (`mei-open <file> [xref ...]`) before any change to the P file. Name the xrefs the drawing lists; read them from the drawing through the installed CAD tool, or ask the engineer. The script refuses if the file is Mode A or already registered. Otherwise it creates the register entry, copies the file and the named xrefs to the same relative paths under `work\` and records their fingerprints. Nothing on P changes.
+2. **Work** on the P file. The engineer edits it in its own application, or tells you what to change and you make the change through the CAD or engineering tools installed on this computer, exactly as directed. The application's lock protects the file. Make no Mode B edit outside an open session.
+3. **Close** (`mei-close [file ...]`) when the work ends. The script keeps the opened snapshot, copies each P file over its `work\` path and records the closed fingerprints. SharePoint now holds the opened and closed states as two versions of one file.
+4. **Rollback** (`mei-rollback <file>`, typed by the engineer to undo a closed session). The opened snapshot goes back to P, and to the work copy, only if every changed P file still matches its closed fingerprint and none is open in an application.
+
+### Results to stop on
+
+If the script reports that the file is held by someone else, that P changed since check-out or close, that a OneDrive conflict copy exists in the register, or any `ERROR`, stop and tell the engineer. Never retry around it, never edit the P file another way, never edit a register file by hand.
+
+Before a session ends, tell the engineer which of their check-outs and Mode B sessions are still open (`mei-status`).
+
+### The register
+
+`_mei\checkouts\` in the project workspace, written only by `mei-p.ps1`. Its schema is in `mei-project-records` (`schemas/checkout.schema.json`).
+
+- One file per open check-out or Mode B session, named by a 16-character key taken from the hash of the file's relative path, created only if absent. One owner per P file.
+- `closed\` keeps the last closed entry of each file (needed for rollback); `expired\` keeps every expired entry; `prev\` keeps the one earlier version needed by reject and rollback.
+- Each engineer's activity log is `_mei\activity\<user>@<computer>.csv`: one line per check-out, publish, reject, check-in, open, close, rollback, expiry and note. One file per person and computer, because OneDrive keeps two copies of a file changed on two computers at once instead of merging them.
+- A file in `checkouts\` with a computer's name added is a OneDrive conflict copy. The script refuses that file's verbs and `mei-status` lists it. The engineers involved resolve it.
+
+### Expiry
+
+Locks on the network drive clear by themselves when a connection is lost; nobody overrides a live lock. The register behaves the same way:
+
+- Idle time is counted in working days, Monday to Friday, from the entry's last activity: the owner's last verb on that entry, a save of the Mode A work copy, or a save of a Mode B file on P. A status run is not activity.
+- From `checkout_stale_days` (`mei-config`) the entry is shown as stale to everyone; tell its owner to publish and check in, or reject and check in.
+- At `checkout_expiry_days` the next run from anyone expires it, the owner's status run included; a run in which the owner acts on files does not expire the owner's own entries. For Mode A the script clears read-only only if the P file still matches its fingerprint, moves the entry to `expired\` and logs it. The work copy stays in SharePoint, so unpublished work is not lost. The owner is told once.
+- If the owner checks the file out again and P has not changed since the expiry, the script keeps the work copy and its unpublished edits. If P has changed, it refuses; the owner compares the two and moves the work copy aside.
+- A Mode B session holds no lock of its own beyond the application's. Its owner's next preflight (`mei-status start`) closes it with a snapshot; after `checkout_expiry_days` idle, anyone's next run does.
+- An active check-out cannot be overridden by anyone.
+
+### Edge cases
+
+- **Why a file is read-only.** Nothing on P explains a Mode A read-only file, because nothing is added to P. `mei-status` and the project's status page list open check-outs.
+- **Lock files.** Mode B leaves AutoCAD's `.dwl` files exactly as today. Mode A adds no lock files to P.
+- **Sync wait.** A SharePoint version exists only once OneDrive has uploaded the file. So that every version put on P also exists in SharePoint's version history, the script waits for the work copy to show as synced before publishing, and before and after closing: at most `sync_wait_seconds` per run in all. A publish still pending is refused with nothing written; the engineer runs the command again. The script says so when it cannot confirm the upload.
+- **Path length.** The script refuses a check-out or open whose work copy or P path is longer than Windows allows on that computer (it reads the setting and never changes it), or whose SharePoint path exceeds `sharepoint_path_limit`. For an Excel file over `excel_path_limit` it adds a note to shorten the folder names. Suggest short names and shallow folders; never suggest changing the Windows setting.
+- **Script control.** If endpoint protection blocks `mei-p.ps1`, nothing can be written to P. Stop and tell the engineer; IT decides how the script is allowed. Never run its steps another way.
+- **Coauthored files.** A SharePoint-native file is not checked out. The canonical item stays where it is. Work on a separately authorized draft copy in `drafts\`, recorded with the canonical item's version label, its modified time, and the hash of the copy taken. The owner reconciles the draft into the canonical item. If the canonical item's version label has changed since the copy was taken, the draft is stale: the owner reconciles before anything else.
+- **New documents.** A new document is created in `drafts\`. When the engineer accepts it and names its P folder, copy it to `work\<P folder>\<file name>` and have the engineer run `mei-checkout` on that path: the script registers it as a new file. `mei-publish` then creates it on P, read-only to others until check-in. The P folder must already exist; the script creates no folders on P.
 
 `_mei` is never copied to the P drive.
 
-## Review and release
+## Review, issue and release
+
+Publishing to P puts an accepted working file where people expect it, as saving to the network drive does today. It is not an issue. Issue and release stay with people:
 
 Verify the server-side item and revision; sync placeholders and stale local copies are not review evidence. Where relevant, verify workbook formulas, links, macros, document layout or drawing dependencies in the appropriate native tool without running unapproved embedded code. Use **Free up space**, not **Delete**, to evict a synced local file after synchronization; deletion can propagate.
 
-Only the authorized human publisher releases the exact approved candidate. For NAS writes, use an agreed publish window or equivalent exclusive control. Inside that window verify the candidate, destination, baseline and recoverable prior revision; stop on drift, lock, unavailable NAS, unverifiable state or an unexpected file at a create-new target. Verify written content. Record deliverable ID, candidate, destination, old/new revisions, approval, publisher, timestamp and recovery reference. On partial failure mark not issued and hand recovery to document control. SharePoint version history is not NAS recovery. Do not change permissions, shortcuts, issue records, delete files or run unattended transfers as part of a task.
+Only the authorized human publisher issues the exact approved candidate. Verify the candidate, destination, baseline and recoverable prior revision; stop on drift, lock, unavailable NAS, unverifiable state or an unexpected file at a create-new target. Verify written content. Record deliverable ID, candidate, destination, old/new revisions, approval, publisher, timestamp and recovery reference. On partial failure mark not issued and hand recovery to document control. Do not change permissions, shortcuts, issue records, delete files or run unattended transfers as part of a task.
 
-Defaults, unless the project profile names something else:
-
-- **Publisher.** The engineer responsible for the deliverable. The person who made a change may publish it only after a different person has reviewed and approved that exact hash. Nobody publishes their own unreviewed work.
-- **Recovery of the replaced version.** Before overwriting, the publisher copies the file being replaced into a `_Superseded` folder beside it, named `<yyyy-mm-dd>_<first 12 characters of its SHA-256>_<original file name>`, confirms the copy's hash, and records that path as `prior_recovery`. A file in `_Superseded` is never edited and never used as a source.
+- **Approval follows the hash.** A reviewer's approval names one hash. Any later save is a different hash and needs approval again.
+- **Recovery of a replaced version.** Each accepted publish is a SharePoint version of the work copy, and `prev\` holds the version the last publish replaced. SharePoint version history is the record of every published version; an issued package keeps its own recovery under the publisher's procedure.
 
 ## File naming (Mbroh convention, January 2025)
 
@@ -122,6 +151,8 @@ Keep these as separate records. Never merge or overwrite one with another:
 - OPCC working records: working estimates; quantity takeoffs; quotes and pricing support; review and comments; issued estimates.
 
 ## Automation and scripts
+
+`mei-p.ps1` is the one script approved for project locations. It is part of the `mei` plugin, reviewed in the repository, and tested on scratch folders before release. No other script is run against the P drive or the workspace.
 
 - Work on local or staged copies. Preview proposed changes before applying them.
 - Require explicit source and destination, validated paths, create-new file writes, a log and a recovery plan.

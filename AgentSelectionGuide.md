@@ -1,9 +1,31 @@
-# GitHub Copilot Multi-Agent Model Selection Guide
+# Multi-Agent Model Selection Guide: GitHub Copilot and Claude Code
 
-**Reference date:** November 24, 2026  
-**Scope:** GitHub Copilot model guidance for maintaining this repository. It does not define the MEI Claude Project workflow or grant worker launch permissions beyond the allowlist adopted in the [Copilot maintainer bootstrap](./taskmasterAgentBootstrap.md). Claude Project setup is in the skill [mei-project-setup](./plugins/mei/skills/mei-project-setup/SKILL.md).
+**Reference date:** November 24, 2026 (Copilot); December 2, 2026 (Claude Code)  
+**Scope:** Model guidance for maintaining this repository, from GitHub Copilot or from Claude Code. It does not define the MEI Claude Project workflow or grant worker launch permissions beyond the allowlist adopted in section 16 of the [maintainer bootstrap](./taskmasterAgentBootstrap.md). Claude Project setup is in the skill [mei-project-setup](./plugins/mei/skills/mei-project-setup/SKILL.md).
 
-> Model availability, context limits, and credit rates can change. Recheck the Copilot model picker before changing the long-term role map.
+> Model availability, context limits, and credit rates can change. Recheck the Copilot model picker, or the Claude Code model list, before changing the long-term role map.
+
+## Which section applies
+
+- **Working in Claude Code:** only Claude models are available, for the maintainer and for every subagent. Use [Claude Code sessions](#claude-code-sessions) below and ignore the GPT and MAI models in the rest of this guide.
+- **Working in GitHub Copilot:** use the Copilot guidance from [TL;DR](#tldr) onward.
+
+## Claude Code sessions
+
+Claude Code runs Claude models only. A subagent's model is chosen with the Agent tool's `model` setting (`haiku`, `sonnet`, `opus`, `fable`) or an agent definition's `model` field; with neither, it inherits the maintainer's model.
+
+| Role | Model | Notes |
+|---|---|---|
+| Maintainer | The model the user selects for the session (Claude Opus 5.5 by default) | The maintainer never launches a replacement for itself |
+| Premium escalation | Claude Fable 5.2 | Only by the user switching the session's model, for the classes the Copilot guide sends to premium models: architectural ambiguity, hidden coupling, conflicting evidence, repeated failure |
+| Delegated worker | Claude Haiku 5.5 (`model: haiku`) | The only worker launch permission in Claude Code (bootstrap 16.1). It takes the workloads Copilot sends to MAI Code 2 Flash, Claude Haiku 5.5 and GPT-6 Luna |
+| Independent review | Claude Haiku 5.5 in a fresh subagent, given only the diff, the acceptance criteria and the gate output | No second model family is available, so independence comes from a separate context and from the deterministic gates (bootstrap section 9), not from a different provider. A high-risk change still needs the user's or a human reviewer's approval |
+
+### Top simple workers in Claude Code
+
+1. **Claude Haiku 5.5**: research and reference verification, documentation wording tied to verified content, inventory and indexing, path and reference searches, extraction and classification, bounded mechanical edits to named files, lightweight independent review.
+
+Claude Sonnet 5.5 and Claude Opus 5.5 are not worker launch permissions; using one as a worker needs the user's approval in the session. Delegation has a fixed cost (the worker starts with no context), so do small jobs directly.
 
 ## TL;DR
 

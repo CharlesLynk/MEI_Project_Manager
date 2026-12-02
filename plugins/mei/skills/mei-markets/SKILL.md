@@ -4,6 +4,8 @@ description: Market overlays for MEI work - what to verify and coordinate on Tra
 ---
 # Market overlays
 
+Runs in: either.
+
 ## Transportation
 
 Verify facility type, owner/agency criteria, alignment and stationing datum, adopted standards, utility interface and work limits. Coordinate lighting/signals/power with roadway geometry, bridges or structures, utilities, staging and right-of-way as applicable. Record restoration responsibility and outage/traffic-control dependencies; the agency or delegated owner sets the applicable procedures. Do not carry wastewater design criteria into roadway or aviation tasks by analogy.

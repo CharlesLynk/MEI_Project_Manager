@@ -11,7 +11,7 @@
     "role": { "type": "string", "enum": ["CAD", "Conflict Detection", "Working Papers", "Specifications", "Submittal Review"] },
     "discipline": { "enum": ["Electrical", "Instrumentation", "Civil", null] },
     "deliverable_id": { "type": ["string", "null"], "description": "DEL record ID." },
-    "mode": { "enum": ["inline", "delegated", "hand-off", null], "description": "How the task was performed." },
+    "mode": { "enum": ["local thread", "cloud thread", "inline", "delegated", "hand-off", null], "description": "How the task was performed." },
     "sources_and_versions": { "type": "array", "items": { "type": "string" }, "description": "One entry per source: DOC record ID, then its version as read." },
     "outcome": { "enum": ["completed", "partial", "blocked", null] },
     "reviewer": { "type": ["string", "null"] },

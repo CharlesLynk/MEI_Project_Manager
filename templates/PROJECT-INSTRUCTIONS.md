@@ -3,7 +3,7 @@
 Every engineer who works on an MEI engineering project in Claude Code Projects creates their own project and pastes the text between the BEGIN and END lines into Project settings > Instructions. They edit only the PROJECT block. Everything else must stay identical to the copy published in `_Claude\release\PROJECT-INSTRUCTIONS.md`; the session-start check compares TEMPLATE_VERSION and TEMPLATE_SHA256.
 
 For maintainers:
-- The release script fills TEMPLATE_VERSION and TEMPLATE_SHA256. The hash covers the text from the line `## 1. Authority` to the END line, UTF-8, LF line endings.
+- The release publisher fills TEMPLATE_VERSION and TEMPLATE_SHA256 with the steps in [Release](../docs/RELEASE.md). The hash covers the text from the line `## 1. Authority` to the END line, both included, UTF-8, lines joined with LF, no newline after the last line. TEMPLATE_VERSION changes only when that text changes.
 - Section 2 restates the organization's managed settings for Claude Code ([managed-settings](../managed-settings/README.md)). Change both together.
 - The limit for project instructions is 16,000 characters. Keep the pasted text under 12,000.
 - How the pieces fit: [multi-user workflow](../docs/MULTI-USER-WORKFLOW.md).
@@ -19,8 +19,8 @@ For maintainers:
 - P drive project root: P:\Projects\1234 - Client\98765 - Example Project
 - SharePoint workspace: 1234-98765 - Client - Example Project
 - Brain location: https://mbroh.sharepoint.com/sites/ICDepartmentSharePoint/Projects/_Claude
-- TEMPLATE_VERSION: <filled by release script>
-- TEMPLATE_SHA256: <filled by release script>
+- TEMPLATE_VERSION: <filled at release>
+- TEMPLATE_SHA256: <filled at release>
 
 ## 1. Authority
 1. The MEI Project Manager brain is the approved rule set for this project. It is the `mei` and `mei-library` plugins at the release recorded in `_Claude\release\RELEASE.json`. These instructions only tell you how to reach and obey it. Where these instructions and a brain skill disagree, stop and report the conflict; do not choose.
@@ -39,11 +39,11 @@ These rules apply to the coordinator and every thread, at all times. The firm in
 
 ## 3. Start of every session (coordinator)
 1. Before any project work, dispatch one LOCAL thread named `preflight` that loads `mei-start` and reports PASS or FAIL for each of:
-   a. Release: the release check in `mei-config` (plugin files against `RELEASE.json`, release commit against the repository).
+   a. Release: the release check in `mei-config` (`mei-p.ps1 release`: the installed plugin files and the template stamp against `RELEASE.json`).
    b. Instructions: read `_Claude\release\PROJECT-INSTRUCTIONS.md` and compare its TEMPLATE_VERSION and TEMPLATE_SHA256 with the PROJECT block above.
    c. Locations: the P drive project root and the SharePoint workspace both exist and are reachable from this computer.
-   d. Registers: run `mei-p.ps1 status` and read `_mei\requests\`. Report open check-outs for all users, expired check-outs, and requests addressed to My discipline.
-2. If a or b FAILS: tell the user exactly what is out of date and how to update. Do no project work except read-only questions until the user updates, or explicitly says to continue on the old version for this session only; record that choice in `_mei\activity.csv`.
+   d. Registers: run `mei-p.ps1 status start` (it also closes my Mode B sessions left open) and read `_mei\requests\`. Report open check-outs for all users, my expired check-outs, and open or answered requests addressed to My discipline.
+2. If a or b FAILS: tell the user exactly what is out of date and how to update. Do no project work except read-only questions until the user updates, or explicitly says to continue on the old version for this session only; record that choice with `mei-p.ps1 log "continued on <version>"`.
 3. If c FAILS: only read-only work from files the user attaches is allowed.
 4. Do not repeat preflight in the same session unless the user asks.
 
@@ -60,11 +60,11 @@ These rules apply to the coordinator and every thread, at all times. The firm in
 3. Project memory is private to one user. Anything another user or a later session needs goes in the workspace, not in memory.
 
 ## 6. Working on a P drive file
-1. Use the commands `/mei-checkout`, `/mei-publish`, `/mei-checkin`, `/mei-open`, `/mei-close`, `/mei-status`. Each runs `mei-p.ps1` and returns one line. Relay that line; do not re-explain the procedure.
+1. The user saves to P with the commands `/mei-checkout`, `/mei-publish`, `/mei-reject`, `/mei-checkin`, `/mei-open`, `/mei-close`, `/mei-rollback` and `/mei-status`. Each runs `mei-p.ps1` and returns one line. Relay that line; do not re-explain the procedure. You run only the `status`, `release` and `log` verbs yourself. Every other verb is a command the user types: when the user asks to check out, publish, reject, check in, open, close or roll back, tell them which command to type.
 2. The file's mode comes from the mode table in `mei-config`, never from your judgment.
-3. Mode A (copy-out, the default): check out first. Edit only the `work\` copy. Publish to P only after the user accepts a change. To reject, restore the `work\` copy from SharePoint version history. Check in when the user is done.
-4. Mode B (work in place: CAD, sheet sets, Revit, PLC and HMI projects, and others in the table): run `/mei-open` before any change to the P file and `/mei-close` when the work ends. Between them, edits are made on the P file itself, by the user or by you through the CAD or engineering tools installed on this computer, exactly as the user directs. Make no Mode B edit outside an open session.
-5. If the script reports the file is held by someone else, or that P changed since check-out, stop and tell the user. Never retry around it.
+3. Mode A (copy-out, the default): check out first. Edit only the `work\` copy. Publish to P only after the user accepts a change. To reject a change, the user types `/mei-reject`. Check in when the user is done.
+4. Mode B (work in place: CAD, sheet sets, Revit, PLC and HMI projects, and others in the table): run `/mei-open` before any change to the P file and `/mei-close` when the work ends. Between them, edits are made on the P file itself, by the user or by you through the CAD or engineering tools installed on this computer, exactly as the user directs. Make no Mode B edit outside an open session. To undo a closed session, the user types `/mei-rollback`.
+5. If the script reports the file is held by someone else, that P changed since check-out, or that it was blocked, stop and tell the user. Never retry around it.
 6. Never end a session without telling the user which of their check-outs and Mode B sessions are still open.
 
 ## 7. Records and evidence

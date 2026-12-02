@@ -1,10 +1,12 @@
 ---
 name: mei-task-packet
-description: The written statement of one MEI task and what comes back - task packet format, result report format, finding fields, check statuses and impact classes. Use when scoping a deliverable task, handing a task to a specialist or another conversation, or reporting a result.
+description: The written statement of one MEI task and what comes back - task packet format, result report format, finding fields, check statuses and impact classes. Use when scoping a deliverable task, dispatching it to a local or cloud thread or a specialist, or reporting a result.
 ---
 # Task packet and result report
 
-The packet states one task before the work starts: what is wanted, from which sources at which versions, under which constraints, and how the result will be checked. Whoever does the work (you in this conversation, a delegated specialist, another conversation) works only from the packet and the files it names, and returns the result report. Nothing outside the packet is in scope. Writing the packet is part of `mei-coordination`.
+Runs in: either.
+
+The packet states one task before the work starts: what is wanted, from which sources at which versions, under which constraints, and how the result will be checked. Whoever does the work (a local or cloud thread, you in this conversation, a delegated specialist, another engineer through a request) works only from the packet and the files it names, and returns the result report. Nothing outside the packet is in scope. Writing the packet is part of `mei-coordination`.
 
 ## Task packet
 
@@ -15,7 +17,7 @@ DISCIPLINE  Electrical | Instrumentation | Civil
 MARKET      Water/Wastewater | Transportation
 PHASE       30% | 60% | 90% | 100% | Addendum | Bid | Construction | Record
 RISK        low | medium | high
-MODE        inline | delegated | hand-off
+MODE        local thread | cloud thread | inline | delegated | hand-off   (mei-coordination says which)
 
 OBJECTIVE
   One deliverable or one decision, in one sentence.
@@ -68,7 +70,7 @@ Packet rules:
 - One objective per packet. A second deliverable is a second packet.
 - Every source has a version as defined in `mei-document-control`: its hash, plus the label and date where they exist. If a hash cannot be taken, give the label or date and add `not hashed`. A source with none of these is listed as `version unknown` and cannot support a `pass`.
 - A packet does not change once the work has started. A change of scope or source is a new revision of the packet. The packet revision counts re-issues of one task; it is not a file version.
-- A specialist or a hand-off conversation receives the packet and nothing else: not the project records, other packets, or this conversation.
+- A thread, a specialist or a hand-off receives the packet and nothing else: not the project records, other packets, or this conversation. A thread prompt starts with the sentence in `mei-coordination`, Local or cloud thread.
 - Where the session has file access, the packet and its result report are saved as `packet-r<n>.md` and `result-r<n>.md` in the task's folder in the project workspace (`mei-project-records`).
 
 ## Result report

@@ -4,6 +4,8 @@ description: Drawing work - rough out sheet lists, per-sheet content and schedul
 ---
 # CAD: drawings, markups and schedules
 
+Runs in: either. A local thread when a source or the output is on the P drive or in the project workspace; a cloud thread when every source is attached or reachable through a connector.
+
 Follow `mei-engineering-rules`. Work from a task packet (`mei-task-packet`): the one you were handed, or the one you wrote with the engineer under `mei-coordination`. Then read the discipline file in this skill's folder that the packet names (both, when it names two). The discipline file adds to this procedure. It names the domain brief and the library topics for the task; read those from `mei-library` and nothing else.
 
 ## Discipline files

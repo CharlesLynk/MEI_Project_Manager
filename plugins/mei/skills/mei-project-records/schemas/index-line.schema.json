@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "One line of _mei/index.jsonl",
+  "title": "One entry of records in _mei/records/index.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "type", "status", "title", "updated_at"],

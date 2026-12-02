@@ -4,6 +4,8 @@ description: MEI technical library - method, reference data, checks, output temp
 ---
 # Technical library
 
+Runs in: either.
+
 Reference material. Nothing here is in context until you open a file. Open one file at a time and only what the task needs.
 
 | File | Holds | Read when |
