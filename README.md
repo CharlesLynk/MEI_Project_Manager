@@ -7,6 +7,8 @@ To start work on a project: open a conversation in the project's Claude Project,
 | If you need to | Go here |
 |---|---|
 | Understand the design: one Claude, skills on demand, project records, connectors | [Architecture](./docs/ARCHITECTURE.md) |
+| Work on a project with Claude Code Projects alongside other engineers: project instructions, P drive modes, shared workspace | [Multi-user workflow](./docs/MULTI-USER-WORKFLOW.md) and [project instructions template](./templates/PROJECT-INSTRUCTIONS.md) |
+| Configure the organization-wide Claude Code rules | [Managed settings](./managed-settings/README.md) |
 | Set up the Claude organization, SharePoint, an engineer or a project | [SharePoint and organization setup](./docs/SHAREPOINT-CONFIG.md) |
 | See every skill and what loads with what | [Skill catalog](./docs/SKILL-CATALOG.md) |
 | Look up a technical topic or a task template | [Library index](./plugins/mei-library/skills/mei-library/INDEX.md) |

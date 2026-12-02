@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(//P:/**)",
+      "Write(//P:/**)",
+      "Edit(**/_Claude/**)",
+      "Write(**/_Claude/**)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -Command \"$i=[Console]::In.ReadToEnd()|ConvertFrom-Json; $c=[string]$i.tool_input.command; if($c -match '(?i)(^|[^A-Za-z])P:[\\\\/]|_Claude[\\\\/]' -and $c -notmatch '(?i)mei-p\\.ps1' -and $c -notmatch '^(?i)\\s*(Get-ChildItem|Get-Content|Get-Item|Get-FileHash|Test-Path|Resolve-Path|dir|ls|type)\\b' ){[Console]::Error.WriteLine('MEI global rule: write to the P drive only through mei-p.ps1, and never under _Claude. Reading is allowed with Get-ChildItem, Get-Content, Get-Item, Get-FileHash or Test-Path.'); exit 2}; exit 0\""
+          }
+        ]
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "mbroh": {
+      "source": {
+        "source": "github",
+        "repo": "CharlesLynk/MEI_Project_Manager"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "mei@mbroh": true,
+    "mei-library@mbroh": true
+  }
+}
